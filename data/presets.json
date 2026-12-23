@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "presets": [
+    {
+      "preset_id": "catan",
+      "game_name": "Catan",
+      "mode": "categories",
+      "icon": "crown",
+      "description": "Balapan VP ke target 10 poin (bisa ditambah ekspansi).",
+      "default_timer_sec": 90,
+      "win_condition": {
+        "target_score": 10,
+        "direction": "higher_is_better"
+      },
+      "categories": [
+        { "key": "settlements", "label": "Settlements", "default": 2, "min": 0, "max": 5, "step": 1 },
+        { "key": "cities", "label": "Cities (2 VP)", "default": 0, "min": 0, "max": 8, "step": 2 },
+        { "key": "longest_road", "label": "Longest Road", "default": 0, "min": 0, "max": 2, "step": 2 },
+        { "key": "largest_army", "label": "Largest Army", "default": 0, "min": 0, "max": 2, "step": 2 },
+        { "key": "vp_cards", "label": "VP Dev Cards", "default": 0, "min": 0, "max": 5, "step": 1 }
+      ]
+    },
+    {
+      "preset_id": "splendor",
+      "game_name": "Splendor",
+      "mode": "categories",
+      "icon": "gem",
+      "description": "Koleksi kartu & noble menuju 15 prestige points.",
+      "default_timer_sec": 60,
+      "win_condition": {
+        "target_score": 15,
+        "direction": "higher_is_better"
+      },
+      "categories": [
+        { "key": "dev_cards", "label": "Development Cards", "default": 0, "min": 0, "step": 1 },
+        { "key": "nobles", "label": "Nobles (3 VP)", "default": 0, "min": 0, "step": 3 }
+      ]
+    },
+    {
+      "preset_id": "azul",
+      "game_name": "Azul",
+      "mode": "categories",
+      "icon": "layout-grid",
+      "description": "Skor ubin dinding, baris/kolom/warna lengkap, dan penalti lantai.",
+      "default_timer_sec": 60,
+      "win_condition": {
+        "direction": "higher_is_better"
+      },
+      "categories": [
+        { "key": "wall_tiles", "label": "Wall Tiles (In-Round)", "default": 0, "min": 0, "step": 1 },
+        { "key": "rows", "label": "Complete Rows (2 VP)", "default": 0, "min": 0, "max": 10, "step": 2 },
+        { "key": "columns", "label": "Complete Columns (7 VP)", "default": 0, "min": 0, "max": 35, "step": 7 },
+        { "key": "colors", "label": "Complete Colors (10 VP)", "default": 0, "min": 0, "max": 50, "step": 10 },
+        { "key": "floor_penalty", "label": "Floor Line Penalty", "default": 0, "max": 0, "step": 1 }
+      ]
+    },
+    {
+      "preset_id": "forest-shuffle",
+      "game_name": "Forest Shuffle",
+      "mode": "categories",
+      "icon": "trees",
+      "description": "Rekap akhir musim: pohon, spesies, dan kartu gua.",
+      "default_timer_sec": 75,
+      "win_condition": {
+        "direction": "higher_is_better"
+      },
+      "categories": [
+        { "key": "trees", "label": "Trees", "default": 0, "min": 0, "step": 1 },
+        { "key": "top_cards", "label": "Top Card Bonuses", "default": 0, "min": 0, "step": 1 },
+        { "key": "bottom_cards", "label": "Bottom Card Bonuses", "default": 0, "min": 0, "step": 1 },
+        { "key": "caves", "label": "Cave Cards (1 VP)", "default": 0, "min": 0, "max": 10, "step": 1 }
+      ]
+    },
+    {
+      "preset_id": "simple-counter",
+      "game_name": "Custom / Simple Counter",
+      "mode": "counter",
+      "icon": "hash",
+      "description": "Counter tunggal bebas batas untuk party game atau latihan.",
+      "default_timer_sec": 30,
+      "categories": [
+        { "key": "score", "label": "Skor", "default": 0, "step": 1 }
+      ]
+    }
+  ]
+}

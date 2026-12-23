@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Boardgame Score Tracker & Counter</title>
+
+  <!-- SweetAlert2 CDN (global Swal siap dipakai app.js) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+  />
+  <script
+    src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"
+    defer
+  ></script>
+
+  <!-- Lucide Icons CDN (global lucide.createIcons() siap dipakai app.js) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"
+    defer
+  ></script>
+
+  <!-- Style entry point (Tailwind di-import dari style.css) -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="min-h-dvh bg-[#0f172a] text-slate-50 antialiased selection:bg-blue-500/30">
+  <div
+    id="app"
+    class="flex min-h-dvh flex-col pb-[env(safe-area-inset-bottom)]"
+    aria-live="polite"
+  >
+    <!-- Strip Timer / Turn (mobile-first, bisa di-hydrate atau di-render ulang oleh app.js) -->
+    <section
+      id="turn-timer-bar"
+      aria-label="Kontrol ronde dan timer giliran"
+      class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-slate-950/95 px-3 py-2 text-xs backdrop-blur sm:px-5"
+    >
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 font-semibold text-slate-200">
+          <i data-lucide="repeat" class="h-3.5 w-3.5 text-sky-400" aria-hidden="true"></i>
+          <span>Ronde <strong id="round-counter">1</strong></span>
+        </span>
+        <span class="hidden items-center gap-1 text-slate-400 sm:inline-flex">
+          <span>Giliran:</span>
+          <strong id="active-turn-player" class="text-slate-100">-</strong>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <span
+          id="turn-timer-display"
+          class="min-w-[4.25rem] rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-center font-mono text-sm font-bold tabular-nums text-amber-300"
+        >00:00</span>
+
+        <button
+          id="timer-toggle-btn"
+          type="button"
+          aria-label="Mulai atau jeda timer giliran"
+          class="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-100 transition hover:border-slate-500 active:scale-95"
+        >
+          <i data-lucide="play" class="h-4 w-4" aria-hidden="true"></i>
+        </button>
+
+        <button
+          id="next-turn-btn"
+          type="button"
+          aria-label="Ganti giliran pemain berikutnya"
+          class="inline-flex min-h-9 items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 font-semibold text-white transition hover:bg-blue-500 active:scale-95"
+        >
+          <i data-lucide="step-forward" class="h-3.5 w-3.5" aria-hidden="true"></i>
+          <span>Next Turn</span>
+        </button>
+
+        <button
+          id="timer-reset-btn"
+          type="button"
+          aria-label="Reset timer giliran"
+          class="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 transition hover:border-slate-500 active:scale-95"
+        >
+          <i data-lucide="rotate-ccw" class="h-4 w-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <noscript>
+    <div class="mx-auto my-6 max-w-md rounded-xl border border-slate-700 bg-slate-900 p-4 text-center text-sm text-slate-200">
+      Aplikasi ini membutuhkan JavaScript aktif untuk menjalankan tracker, Lucide, dan SweetAlert2.
+    </div>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
